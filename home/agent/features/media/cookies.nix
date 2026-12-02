@@ -40,7 +40,29 @@ in {
             cex-nixos
             fakesynology-nixos
           ];
-        in "${lib.getExe inputs.nixos-dotfiles.packages.${pkgs.stdenv.hostPlatform.system}.cookie-browser-fetch} ${cookiesFile} ${config.sops.templates."credentials/cookie-browser/curlrc".path} ${lib.concatMapStringsSep " " (host: host.config.networking.fqdn) hosts}";
+        in
+          lib.getExe (pkgs.writeShellApplication {
+            name = "cookies-sync";
+
+            runtimeInputs = with pkgs; [
+              # keep-sorted start
+              coreutils
+              curl
+              # keep-sorted end
+            ];
+
+            text = ''
+              for host in ${lib.concatMapStringsSep " " (host: host.config.networking.fqdn) hosts}; do
+                if curl --config=${config.sops.templates."credentials/cookie-browser/curlrc".path} --fail --silent --show-error --output=${cookiesFile}.new "https://cookies.$host"; then
+                  mv ${cookiesFile}.new ${cookiesFile} # replace the file at once, so a download never reads it half written
+
+                  exit 0
+                fi
+              done
+
+              exit 1
+            '';
+          });
       };
     };
 
