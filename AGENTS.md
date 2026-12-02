@@ -38,7 +38,7 @@ Run repository tools through `direnv exec .` from the repository root, never thr
 
 ## Installing software
 
-Software the agent keeps using is declared here and deployed: a package in `home.packages` of a feature under `home/agent/features/`, a service under `host/features/`, or an MCP server in `servers` of `host/features/services/mcpproxy.nix`. Never install with `nix profile`, `nix-env`, `pip install`, `npm install -g` or similar: such installs live outside the configuration, never show up in the history, and the next agentbox built from this repository doesn't have them.
+Software the agent keeps using is declared here and deployed: a package in `home.packages` of a feature under `home/agent/features/`, a service under `host/features/`, or an MCP server in `servers` of `host/features/services/mcpproxy.nix`. Never install with `nix profile`, `nix-env`, `pip install`, `npm install -g` or similar: such installs live outside the configuration, never show up in the history, and a rebuilt agentbox doesn't have them.
 
 The `nixos` MCP server behind mcpproxy (mcp-nixos) looks up packages, their versions and NixOS and Home Manager options in search.nixos.org's index within seconds, while `nix search` evaluates all of nixpkgs for minutes. It defaults to the unstable channel; this repository follows the release that `system.nixos.release` names. Most services already have a NixOS module, so search their options before writing a systemd unit by hand.
 

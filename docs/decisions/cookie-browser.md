@@ -21,6 +21,7 @@ Turned down:
 - A cookie file exported once: it lasts only until the browser rotates the session.
 - One profile copied between both hosts: each browser rotates the sessions on its own, so the copies diverge and the sites sign the older one out.
 - Merging the cookies of both browsers: two sessions of one account would mix in one file.
+
 ## Consequences
 
 - One login serves every agentbox; its owner sees nothing of it.
