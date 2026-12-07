@@ -2,11 +2,13 @@
 
 ## The container
 
-The agentbox is a systemd-nspawn container on de0, an aarch64 server. It boots a full NixOS with its own Nix store, Nix daemon and system generations; nothing of de0's store or configuration is shared. Its root survives restarts, so files the agent leaves in its home stay there.
+The agentbox is a systemd-nspawn container on de0, an aarch64 server. It boots a full NixOS with its own system generations on de0's Nix store, which every agentbox shares; de0's configuration is not shared. Its root survives restarts, so files the agent leaves in its home stay there.
 
 de0 owns everything around the container: the `systemd-nspawn@<hostname>` unit, the private bridge, NAT, public routing and the age key for the agentbox's secrets. Those settings live in de0's configuration, not here, and sudo inside the agentbox can't change them.
 
-Builds run inside the agentbox, in the Nix sandbox. nspawn covers parts of the container's `/proc`, which the kernel refuses to nest a sandbox under, so `host/features/nix/sandbox.nix` keeps an uncovered `proc` mounted at `/run/nesting/proc` for it.
+The store is mounted read-only; every Nix command inside goes through de0's Nix daemon (`host/features/nix/nix.nix`), which builds, substitutes and collects garbage for every agentbox. A path one agentbox builds or downloads is there for the others too, and any agentbox can read any path in the store, including the others' sources and builds: keep secrets in SOPS, never in the store. The daemon treats the agentbox as an untrusted user: it accepts only content-addressed or signed paths, substitutes only from de0's substituters, and sandboxes every build. Fixed-output builds share de0's network, where de0 keeps them off its own addresses and the private networks, as it keeps the agentbox.
+
+de0 collects garbage weekly and deletes generations older than three days, the agentbox's included. A root inside the agentbox, such as a `result` link, a `.devenv/gc` root or a `nix profile`, keeps its paths alive as long as the link exists.
 
 ## Users
 
