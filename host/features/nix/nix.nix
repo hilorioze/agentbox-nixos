@@ -15,7 +15,7 @@
 
       max-free = 3 * 1024 * 1024 * 1024; # 3G
 
-      min-free = 1 * 1024 * 1024 * 1024; # 1G; collect garbage only when a build runs low on space
+      min-free = 1 * 1024 * 1024 * 1024; # 1G; collect garbage when a build runs low on space
 
       trusted-users = [
         "@wheel"
