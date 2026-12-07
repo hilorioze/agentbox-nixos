@@ -70,7 +70,7 @@ in {
 
             protocol = "stdio";
 
-            command = lib.getExe pkgs.unstablePkgs.mcp-nixos; # stable 26.05 keeps 2.x
+            command = lib.getExe pkgs.mcp-nixos;
           }
 
           {
