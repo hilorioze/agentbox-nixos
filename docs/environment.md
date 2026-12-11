@@ -40,7 +40,7 @@ The `nixos-dotfiles` input is the configuration of de0 and the rest of the infra
 
 ## Deployment
 
-The deploy-rs node is the agentbox's domain, `<name>.agentbox.hilorioze.com`, which the tailnet's DNS resolves to the agentbox's tailnet address. Inside the agentbox that name points to `127.0.0.1` through `/etc/hosts`, and the agent's SSH config sends the agent's own key, `credentials/ssh/private-key`, to it, so `direnv exec . deploy .#<hostname>` deploys the agentbox from itself. From other machines the same command goes through the tailnet.
+The deploy-rs node is the agentbox's domain, `<name>.agentbox.hilorioze.com`, which the tailnet's DNS resolves to the agentbox's tailnet address. Inside the agentbox that name points to `127.0.0.1` through `/etc/hosts`, and the agent's SSH config sends the agent's own key, `credentials/ssh/private-key`, to it, so `direnv exec . deploy` deploys the agentbox from itself. From other machines the same command goes through the tailnet.
 
 deploy-rs keeps the previous generation until the new one confirms over a fresh SSH connection. A system that breaks SSH or the network therefore rolls back by itself; a system that only breaks some service does not, and is fixed by deploying a corrected commit.
 

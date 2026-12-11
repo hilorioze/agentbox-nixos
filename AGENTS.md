@@ -29,7 +29,7 @@ On a fresh checkout run `git fetch origin` and `git switch main` once.
 1. Edit the configuration. Put system features in `host/features/<group>/` and the agent's home features in `home/agent/features/<group>/`; `import-tree` picks up every `.nix` file there, so there is no import list to update.
 2. Format and check: `direnv exec . treefmt`, then `direnv exec . nix flake check --no-build`.
 3. Commit.
-4. Deploy: `direnv exec . deploy .#<hostname>`. deploy-rs builds the system here and activates it through `deployer`; if the new system breaks SSH, it rolls back on its own.
+4. Deploy: `direnv exec . deploy`, which deploys the flake's only node, this agentbox. deploy-rs builds the system here and activates it through `deployer`; if the new system breaks SSH, it rolls back on its own.
 5. Push to `origin`.
 
 Commit, deploy and push your own changes without waiting to be asked, then report what changed and whether the deployment succeeded. A successful evaluation is not a successful build, and a successful build is not an activation.
