@@ -5,7 +5,7 @@
 | File | Decrypted by | Holds |
 | --- | --- | --- |
 | `host/secrets.yaml` | the host age key, which de0 passes in as the nspawn credential `/run/host/credentials/sops.age-key` | system secrets: the TSIG and Tailscale keys, the SSH host key, the mcpproxy API key, the users' age keys, the administrator's password |
-| `home/agent/secrets.yaml` | the agent's age key, `/run/secrets/users/agent/age-key` | the agent's secrets: the GitHub deploy key and the SSH key it deploys the agentbox with |
+| `home/agent/secrets.yaml` | the agent's age key, `/run/secrets/users/agent/age-key` | the agent's secrets: the GitHub deploy key, the GitHub CLI token and the SSH key it deploys the agentbox with |
 | `home/hilorioze/secrets.yaml` | the administrator's age key | the administrator's secrets |
 
 Every file is also encrypted to the administrator's OpenPGP key, so it can be edited outside the agentbox. `.sops.yaml` sets the recipients per file; don't add or remove recipients.
@@ -25,6 +25,10 @@ The host file needs the host key, which only root can read; pass its contents th
 ```
 
 Add new secrets freely. Replacing an existing one rotates a credential and needs permission first; the SSH host key, the deploy key and the mcpproxy API key are also registered outside this repository (de0's registry, GitHub, de0's secrets) and the age keys are the recipients in `.sops.yaml`, so replacing one of them here alone locks the agentbox out.
+
+## GitHub CLI
+
+Give each agentbox its own fine-grained personal access token with no expiration. Choose **Only select repositories** and select just this agentbox’s repository. Give it read-only access to Contents, Issues, Metadata and Pull requests. Leave account permissions empty. Public repositories remain readable. Store it under `credentials/github/token`. SOPS renders `~/.config/gh/hosts.yml` for `gh`. Git pushes to the agentbox repository use its SSH deploy key.
 
 ## Using a secret
 
