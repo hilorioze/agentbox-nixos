@@ -115,6 +115,8 @@
             "ControlPath=~/.ssh/deploy-rs-%C"
           ];
 
+          remoteBuild = true; # the host's nix daemon refuses unsigned paths built on other machines
+
           profiles.system = {
             user = "root";
 
