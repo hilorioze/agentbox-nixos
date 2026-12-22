@@ -22,13 +22,13 @@
         # keep-sorted end
       ];
 
-      # out through the administrator's home address, which anti-bot checks trust more than de0's datacenter one
+      # out through the administrator's home address, which anti-bot checks trust more than se0's datacenter one
       ProxySettings = {
         ProxyMode = "fixed_servers";
-        ProxyServer = lib.concatStringsSep "," config.agentbox.proxies; # chromium moves on to the next proxy only while one doesn't answer; no `direct://` at the end, so with every proxy down pages fail instead of showing de0's address
+        ProxyServer = lib.concatStringsSep "," config.agentbox.proxies; # chromium moves on to the next proxy only while one doesn't answer; no `direct://` at the end, so with every proxy down pages fail instead of showing se0's address
       };
 
-      WebRtcIPHandling = "disable_non_proxied_udp"; # webrtc would otherwise show de0's address over udp, which socks doesn't carry
+      WebRtcIPHandling = "disable_non_proxied_udp"; # webrtc would otherwise show se0's address over udp, which socks doesn't carry
     };
   };
 

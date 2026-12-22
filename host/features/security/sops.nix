@@ -9,7 +9,7 @@
 
   sops = {
     age = {
-      keyFile = "/run/host/credentials/sops.age-key"; # de0 passes the key as an nspawn credential
+      keyFile = "/run/host/credentials/sops.age-key"; # se0 passes the key as an nspawn credential
       sshKeyPaths = [];
     };
     gnupg.sshKeyPaths = [];

@@ -5,7 +5,7 @@
   # keep-sorted end
   ...
 }: {
-  # the agentbox's tsig key for its zone on de0, shared by everyone updating it (acme challenges, `tofu/dns`)
+  # the agentbox's tsig key for its zone on se0, shared by everyone updating it (acme challenges, `tofu/dns`)
   sops.secrets."credentials/knot/tsig-secret" = {
     group = config.users.groups.dns-update.name;
 
@@ -16,7 +16,7 @@
 
   # `tofu/dns` takes everything but its records from here, as tofu variables
   environment.variables = {
-    TF_VAR_agentbox_update_server = inputs.nixos-dotfiles.nixosConfigurations.de0.config.virtualisation.agentbox.bridge.address; # knot takes updates only from agentboxes, on their gateway
+    TF_VAR_agentbox_update_server = inputs.nixos-dotfiles.nixosConfigurations.se0.config.virtualisation.agentbox.bridge.address; # knot takes updates only from agentboxes, on their gateway
 
     TF_VAR_agentbox_tsig_key_name = "${config.agentbox.machine}.";
 
@@ -24,6 +24,6 @@
 
     TF_VAR_agentbox_zone = "${config.networking.domain}.";
 
-    TF_VAR_agentbox_edge = "${inputs.nixos-dotfiles.nixosConfigurations.de0.config.networking.fqdn}.";
+    TF_VAR_agentbox_edge = "${inputs.nixos-dotfiles.nixosConfigurations.se0.config.networking.fqdn}.";
   };
 }

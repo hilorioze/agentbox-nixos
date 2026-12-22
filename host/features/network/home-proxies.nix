@@ -1,7 +1,7 @@
 {inputs, ...}: let
   inherit (inputs.nixos-dotfiles) nixosConfigurations;
 
-  # the socks proxies at the administrator's home, whose residential address anti-bot checks trust more than de0's datacenter one; cex-nixos first as the steadier one
+  # the socks proxies at the administrator's home, whose residential address anti-bot checks trust more than se0's datacenter one; cex-nixos first as the steadier one
   hosts = with nixosConfigurations; [
     cex-nixos
     fakesynology-nixos

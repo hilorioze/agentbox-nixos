@@ -34,10 +34,10 @@ in {
   # the browser's remote view, behind authentik
   services.traefik.dynamicConfigOptions.http = {
     middlewares = {
-      # the same check other hosts send to de0's authentik, through its public name since de0's own loopback address doesn't reach it from here
+      # the same check other hosts send to se0's authentik, through its public name since se0's own loopback address doesn't reach it from here
       oidc-login.forwardAuth.address = let
-        de0Config = inputs.nixos-dotfiles.nixosConfigurations.de0.config;
-      in "https://idm.${de0Config.networking.domain}${de0Config.services.traefik.staticConfigOptions.entryPoints.forward-auth.address}/outpost.goauthentik.io/auth/traefik";
+        se0Config = inputs.nixos-dotfiles.nixosConfigurations.se0.config;
+      in "https://idm.${se0Config.networking.domain}${se0Config.services.traefik.staticConfigOptions.entryPoints.forward-auth.address}/outpost.goauthentik.io/auth/traefik";
 
       # novnc has no index page; the viewer connects on its own and resizes the virtual output to the window
       novnc-viewer.redirectRegex = {
@@ -74,7 +74,7 @@ in {
         service = "novnc";
       };
 
-      # de0's gatus checks that the viewer is served, without an authentik session
+      # se0's gatus checks that the viewer is served, without an authentik session
       novnc-health = {
         entryPoints = ["https"];
         rule = "Host(`browser.${config.networking.domain}`) && Path(`/health`)";

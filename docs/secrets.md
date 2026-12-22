@@ -4,7 +4,7 @@
 
 | File | Decrypted by | Holds |
 | --- | --- | --- |
-| `host/secrets.yaml` | the host age key, which de0 passes in as the nspawn credential `/run/host/credentials/sops.age-key` | system secrets: the TSIG and Tailscale keys, the SSH host key, the mcpproxy API key, the users' age keys, the administrator's password |
+| `host/secrets.yaml` | the host age key, which se0 passes in as the nspawn credential `/run/host/credentials/sops.age-key` | system secrets: the TSIG and Tailscale keys, the SSH host key, the mcpproxy API key, the users' age keys, the administrator's password |
 | `home/agent/secrets.yaml` | the agent's age key, `/run/secrets/users/agent/age-key` | the agent's secrets: the GitHub deploy key, the GitHub CLI token and the SSH key it deploys the agentbox with |
 | `home/hilorioze/secrets.yaml` | the administrator's age key | the administrator's secrets |
 
@@ -24,7 +24,7 @@ The host file needs the host key, which only root can read; pass its contents th
 <command that prints the JSON value> | SOPS_AGE_KEY="$(sudo cat /run/host/credentials/sops.age-key)" direnv exec . sops set --value-stdin host/secrets.yaml '["services"]["example"]["token"]'
 ```
 
-Add new secrets freely. Replacing an existing one rotates a credential and needs permission first; the SSH host key, the deploy key and the mcpproxy API key are also registered outside this repository (de0's registry, GitHub, de0's secrets) and the age keys are the recipients in `.sops.yaml`, so replacing one of them here alone locks the agentbox out.
+Add new secrets freely. Replacing an existing one rotates a credential and needs permission first; the SSH host key, the deploy key and the mcpproxy API key are also registered outside this repository (se0's registry, GitHub, se0's secrets) and the age keys are the recipients in `.sops.yaml`, so replacing one of them here alone locks the agentbox out.
 
 ## GitHub CLI
 

@@ -20,7 +20,7 @@
         permanent = true;
       };
 
-      # de0 checks the agentbox's traefik and certificate here
+      # se0 checks the agentbox's traefik and certificate here
       routers.traefik = {
         entryPoints = ["https"];
         rule = "Host(`traefik.${config.networking.domain}`) && Path(`/ping`)";
@@ -37,13 +37,13 @@
         http = {
           address = ":80";
 
-          forwardedHeaders.trustedIPs = [inputs.nixos-dotfiles.nixosConfigurations.de0.config.virtualisation.agentbox.bridge.address]; # de0 forwards plain http with the client's address in `X-Forwarded-For`
+          forwardedHeaders.trustedIPs = [inputs.nixos-dotfiles.nixosConfigurations.se0.config.virtualisation.agentbox.bridge.address]; # se0 forwards plain http with the client's address in `X-Forwarded-For`
         };
 
         https = {
           address = ":443";
 
-          proxyProtocol.trustedIPs = [inputs.nixos-dotfiles.nixosConfigurations.de0.config.virtualisation.agentbox.bridge.address]; # de0 passes https through with the client's address in a proxy protocol header
+          proxyProtocol.trustedIPs = [inputs.nixos-dotfiles.nixosConfigurations.se0.config.virtualisation.agentbox.bridge.address]; # se0 passes https through with the client's address in a proxy protocol header
 
           http.tls = {
             certResolver = "dnsupdate";
@@ -77,9 +77,9 @@
   };
 
   systemd.services.traefik.environment = {
-    LEGO_DISABLE_CNAME_SUPPORT = "true"; # the wildcard in `tofu/dns` answers `_acme-challenge` with a cname to de0 until the txt record exists
+    LEGO_DISABLE_CNAME_SUPPORT = "true"; # the wildcard in `tofu/dns` answers `_acme-challenge` with a cname to se0 until the txt record exists
 
-    DNSUPDATE_NAMESERVER = inputs.nixos-dotfiles.nixosConfigurations.de0.config.virtualisation.agentbox.bridge.address; # knot takes updates only from agentboxes, on their gateway
+    DNSUPDATE_NAMESERVER = inputs.nixos-dotfiles.nixosConfigurations.se0.config.virtualisation.agentbox.bridge.address; # knot takes updates only from agentboxes, on their gateway
 
     DNSUPDATE_ZONES = config.networking.domain; # the agentbox's own zone, not one found through the wildcard
 

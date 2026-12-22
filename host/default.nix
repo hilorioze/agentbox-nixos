@@ -27,11 +27,11 @@
     loader.initScript.enable = true; # keep `/sbin/init` on the current generation for nspawn's `Boot=yes`
   };
 
-  agentbox.machine = "CHANGEME"; # the agentbox's name in de0's `virtualisation.agentbox.machines`
+  agentbox.machine = "CHANGEME"; # the agentbox's name in se0's `virtualisation.agentbox.machines`
 
   networking = {
     hostName = "agentbox-${config.agentbox.machine}"; # the bare name reads as a person
-    domain = "${config.agentbox.machine}.${inputs.nixos-dotfiles.nixosConfigurations.de0.config.virtualisation.agentbox.domain}"; # the agentbox's own zone
+    domain = "${config.agentbox.machine}.${inputs.nixos-dotfiles.nixosConfigurations.se0.config.virtualisation.agentbox.domain}"; # the agentbox's own zone
   };
 
   time.timeZone = "CHANGEME"; # the owner's, so the times the agent reads and writes are theirs

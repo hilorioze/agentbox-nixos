@@ -6,17 +6,17 @@ Accepted, 2026-11-21.
 
 ## Context
 
-de0's address belongs to a datacenter, and anti-bot checks treat it with suspicion: more captchas, more blocked pages. The administrator's home address is a residential one these checks trust. Two machines at home, cex-nixos and fakesynology-nixos, sit behind that one public address and run SOCKS proxies for agentboxes, reachable only through the tailnet.
+se0's address belongs to a datacenter, and anti-bot checks treat it with suspicion: more captchas, more blocked pages. The administrator's home address is a residential one these checks trust. Two machines at home, cex-nixos and fakesynology-nixos, sit behind that one public address and run SOCKS proxies for agentboxes, reachable only through the tailnet.
 
 ## Decision
 
-Chromium's whole traffic goes through those proxies, set by the `ProxySettings` policy in `host/features/desktop/chromium.nix`: cex-nixos first as the steadier one, fakesynology-nixos while it doesn't answer. There is no `direct://` at the end of the list, so with both down pages fail to load instead of showing de0's address.
+Chromium's whole traffic goes through those proxies, set by the `ProxySettings` policy in `host/features/desktop/chromium.nix`: cex-nixos first as the steadier one, fakesynology-nixos while it doesn't answer. There is no `direct://` at the end of the list, so with both down pages fail to load instead of showing se0's address.
 
-`WebRtcIPHandling` keeps WebRTC from sending UDP outside the proxy, which would show de0's address too.
+`WebRtcIPHandling` keeps WebRTC from sending UDP outside the proxy, which would show se0's address too.
 
 Proxying only some sites was turned down: the list would need upkeep, and a site that checks its visitor through a third-party service would see two addresses.
 
-yt-dlp and gallery-dl go through home too, through cex-nixos alone, since each takes a single proxy: YouTube asks de0's address to sign in before it gives out a video. The rest of the agentbox, Nix included, keeps using de0's connection.
+yt-dlp and gallery-dl go through home too, through cex-nixos alone, since each takes a single proxy: YouTube asks se0's address to sign in before it gives out a video. The rest of the agentbox, Nix included, keeps using se0's connection.
 
 ## Consequences
 

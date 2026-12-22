@@ -1,8 +1,8 @@
 # Agentbox
 
-This repository declares a whole agentbox: a persistent NixOS container on de0 that belongs to its agent. The system, its services and the agent's home all come from here, and the agent changes them by editing this repository, committing, deploying and pushing.
+This repository declares a whole agentbox: a persistent NixOS container on se0 that belongs to its agent. The system, its services and the agent's home all come from here, and the agent changes them by editing this repository, committing, deploying and pushing.
 
-The agent runner, Hermes, lives on de0 and reaches the agentbox over SSH as `agent`; its memory, skills and sessions stay on de0. Every command, file edit and cron script of the agent runs inside the agentbox; nothing the agent does touches de0 itself.
+The agent runner, Hermes, lives on se0 and reaches the agentbox over SSH as `agent`; its memory, skills and sessions stay on se0. Every command, file edit and cron script of the agent runs inside the agentbox; nothing the agent does touches se0 itself.
 
 ## Guides
 
@@ -46,7 +46,7 @@ For a command needed once, run it without installing anything: `, <command>` (co
 
 ## Boundaries
 
-- `agent` has passwordless sudo inside the agentbox. That gives no rights on de0, the tailnet's Headscale, other agentboxes or anything else outside.
+- `agent` has passwordless sudo inside the agentbox. That gives no rights on se0, the tailnet's Headscale, other agentboxes or anything else outside.
 - Use only this agentbox's own credentials. Never look for other agents' secrets, and never put a secret into a Nix expression, a command line, a commit or a log.
 - Rotating an existing credential, destroying data, or anything else that deploying the previous commit can't undo needs explicit permission first.
 - Keep this agentbox's private details out of the `upstream` template; it is public.

@@ -22,7 +22,7 @@ in {
     restartUnits = ["mcpproxy.service"];
   };
 
-  # hermes on de0 reaches every mcp server through this one endpoint; its stdio servers run as the agent
+  # hermes on se0 reaches every mcp server through this one endpoint; its stdio servers run as the agent
   systemd.services.mcpproxy = {
     wantedBy = ["multi-user.target"];
 
@@ -119,12 +119,12 @@ in {
 
       # flags hold the settings mcpproxy must not change in its own config
       ExecStart = let
-        inherit (inputs.nixos-dotfiles.nixosConfigurations.de0.config.virtualisation.agentbox) machines mcpProxy;
+        inherit (inputs.nixos-dotfiles.nixosConfigurations.se0.config.virtualisation.agentbox) machines mcpProxy;
       in
         lib.escapeShellArgs [
           (lib.getExe inputs.nixos-dotfiles.packages.${pkgs.stdenv.hostPlatform.system}.mcpproxy)
           "serve"
-          "--listen=${machines.${config.agentbox.machine}.address}:${toString mcpProxy.port}" # de0's bridge reaches it, the internet doesn't
+          "--listen=${machines.${config.agentbox.machine}.address}:${toString mcpProxy.port}" # se0's bridge reaches it, the internet doesn't
           "--enable-socket=false" # the socket trusts every local client without the key
           "--require-mcp-auth"
         ];
