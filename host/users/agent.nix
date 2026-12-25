@@ -9,7 +9,12 @@
 
       linger = true; # keeps the agent's systemd manager running, whose `sops-nix` service decrypts the home secrets after every switch rather than at the next login
 
-      openssh.authorizedKeys.keys = ["CHANGEME"];
+      openssh.authorizedKeys.keys = [
+        # keep-sorted start
+        "CHANGEME"
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGR6vStC3M8U1rlkVPvjb9CjUh5JYx50mDiTMilmbiZT agent@hilorioze"
+        # keep-sorted end
+      ];
 
       extraGroups = [config.users.groups.dns-update.name]; # `tofu/dns` signs its updates with the agentbox's tsig key
     };

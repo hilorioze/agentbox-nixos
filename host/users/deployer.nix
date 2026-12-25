@@ -20,8 +20,8 @@
 
       openssh.authorizedKeys.keys = [
         # keep-sorted start
-        "CHANGEME"
         "sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIGuhtLQydHgRNOPGqel/FI2vQ9JtgHN9afnoi2dMnw3EAAAABHNzaDo= hilorioze@hilorioze.com" # required for deploys from local machines
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGR6vStC3M8U1rlkVPvjb9CjUh5JYx50mDiTMilmbiZT agent@hilorioze"
         # keep-sorted end
       ];
     };

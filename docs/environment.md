@@ -14,7 +14,7 @@ se0 collects garbage weekly and deletes generations older than three days, the a
 
 | User | Purpose |
 | --- | --- |
-| `agent` | The agent. The runner on se0 logs in as `agent` with its own SSH key; passwordless sudo. Its systemd manager keeps running without a login, so its home services and secrets are always up. |
+| `agent` | The agent. The runner on se0 and the administrator log in as `agent`, each with their own SSH key; passwordless sudo. Its systemd manager keeps running without a login, so its home services and secrets are always up. |
 | `deployer` | deploy-rs. Allowed to run only the activation helper and its rollback confirmation through sudo. |
 | `hilorioze` | The administrator, with a password and a hardware SSH key. |
 
